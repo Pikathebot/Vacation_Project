@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local travel aggregator fixture</title>
+<main></main>
+<script>
+{
+  const dataset = __FIXTURE_DATA__;
+  const list = document.querySelector("main");
+  for (const {route, horizon, status, offers} of dataset) {
+    const card = document.createElement("article");
+    card.dataset.fromTo = route;
+    card.dataset.departureOffset = horizon;
+    card.setAttribute("aria-label", status);
+    for (const offer of offers) {
+      const flight = document.createElement("section");
+      flight.className = "itinerary";
+      for (const [key, value] of Object.entries(offer)) {
+        if (value === null) continue;
+        const field = document.createElement(key === "total" ? "strong" : "span");
+        field.className = key;
+        field.textContent = value;
+        flight.append(field);
+      }
+      card.append(flight);
+    }
+    list.append(card);
+  }
+}
+</script>

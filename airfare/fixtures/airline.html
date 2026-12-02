@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Local airline fixture</title>
+<table><tbody id="results"></tbody></table>
+<template id="result"><tr><td data-field="status"></td><td data-field="offers"></td></tr></template>
+<script>
+{
+  const dataset = __FIXTURE_DATA__;
+  const results = document.querySelector("#results");
+  for (const {route, horizon, status, offers} of dataset) {
+    const row = document.querySelector("#result").content.firstElementChild.cloneNode(true);
+    row.dataset.route = route;
+    row.dataset.days = horizon;
+    row.querySelector('[data-field="status"]').textContent = status;
+    for (const offer of offers) {
+      const quote = document.createElement("span");
+      for (const [key, value] of Object.entries(offer)) {
+        if (value !== null && key !== "total") quote.dataset[key] = value;
+      }
+      quote.textContent = offer.total;
+      row.querySelector('[data-field="offers"]').append(quote);
+    }
+    results.append(row);
+  }
+}
+</script>

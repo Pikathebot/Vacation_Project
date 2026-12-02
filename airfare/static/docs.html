@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API documentation · APIx India Airfare Price Index</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f5f56'/%3E%3Cpath d='M7 22l6-6 4 4 8-9' stroke='%23fffdf8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body class="docs">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="APIx dashboard">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><path d="M7 22l6-6 4 4 8-9"/></svg>
+        <span><strong>APIx</strong> India</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="synthetic">Synthetic demo data</span>
+        <a class="quiet-link" href="/"><span aria-hidden="true">←</span> Dashboard</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <p class="section-number">API</p>
+    <h1>API documentation</h1>
+    <p class="lede">Read-only JSON and CSV endpoints for the experimental India Airfare Price Index.</p>
+    <section class="panel">
+      <h2>Endpoints</h2>
+      <p class="lede">The full schema is in the <a href="/openapi.json">OpenAPI specification (JSON)</a>.</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th>GET endpoint</th><th>Filters</th></tr></thead>
+        <tbody>
+          <tr><td><a href="/api/v1/index"><code>/api/v1/index</code></a></td><td>frequency, view, route, start, end</td></tr>
+          <tr><td><a href="/api/v1/index.csv"><code>/api/v1/index.csv</code></a></td><td>Same filters as the index endpoint</td></tr>
+          <tr><td><a href="/api/v1/basket"><code>/api/v1/basket</code></a></td><td>None</td></tr>
+          <tr><td><a href="/api/v1/snapshot?day=2026-04-04"><code>/api/v1/snapshot</code></a></td><td>day (required)</td></tr>
+          <tr><td><a href="/api/v1/collection-status?day=2026-04-04"><code>/api/v1/collection-status</code></a></td><td>day (required)</td></tr>
+          <tr><td><a href="/api/v1/scenarios"><code>/api/v1/scenarios</code></a></td><td>None</td></tr>
+          <tr><td><a href="/api/v1/explain?day=2026-03-08"><code>/api/v1/explain</code></a></td><td>day (required)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="lede">Dates use YYYY-MM-DD and refer to IST observation days. Date filters select overlapping calendar periods. A suppressed index is null in JSON and blank in CSV.</p>
+    </section>
+  </main>
+</body>
+</html>
